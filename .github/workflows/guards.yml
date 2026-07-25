@@ -1,0 +1,48 @@
+name: Release guards
+
+# Runs the repo's safety guards on GitHub's servers, so protection is a
+# property of the repo -- not of whoever pushed remembering to run
+# `git config core.hooksPath .githooks` first. The same two checks live in
+# .githooks/pre-push for a fast local signal; this is the backstop that can't
+# be skipped by pushing without hooks installed.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch: {}
+
+jobs:
+  secret-scan:
+    # Mirror the pre-push secret gate: scan every tracked file's content for
+    # credential-shaped strings, and run the scanner's own selftest so the
+    # detector itself can't silently rot.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Scanner selftest
+        run: python3 scripts/scan_secrets.py --selftest
+      - name: Scan tracked files
+        run: git ls-files -z | xargs -0 python3 scripts/scan_secrets.py
+
+  release-seals:
+    # Fail if any committed OpenTimestamps proof is still PENDING well past
+    # when Bitcoin should have confirmed it. The guard SKIPs when the `ots`
+    # client is absent, so we install it here (and point OTS_BIN at it) to make
+    # the check real. `ots info` is offline -- no Bitcoin node or network to the
+    # calendar is needed. fetch-depth: 0 gives the full history the guard reads
+    # to date each proof's commit.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install OpenTimestamps client
+        run: pip install opentimestamps-client
+      - name: Check release seals
+        run: OTS_BIN="$(command -v ots)" python3 scripts/check_release_seals.py
