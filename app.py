@@ -101,6 +101,22 @@ def lang_of(row):
     return "es" if str(row.get("language") or "en").lower().startswith("es") else "en"
 
 
+# Demo-mode contracts (created by the sandbox app, STUDIO_OS_SANDBOX=1) carry a
+# token prefixed 'demo_'. For those the signing page shows a FICTIONAL NIE, never
+# Sydney's real NIF — so a demo she runs for someone never exposes her real tax
+# id. Everything else (her name, her real pre-embedded signature) stays the same.
+# Real contracts (any other token) use the real PROVIDER_NIF secret, untouched.
+DEMO_TOKEN_PREFIX = "demo_"
+DEMO_PROVIDER_NIF = "X1234567L"   # fictional, valid-format NIE — matches the app's sandbox identity
+
+
+def _provider_nif(row):
+    """Fictional NIE for demo-mode contracts (token 'demo_…'); the real secret NIF otherwise."""
+    if str(row.get("token") or "").startswith(DEMO_TOKEN_PREFIX):
+        return DEMO_PROVIDER_NIF
+    return st.secrets["PROVIDER_NIF"]
+
+
 def signed_pdf_bytes(row, signature_bytes, language):
     """Render the signed contract to PDF bytes so the client can download it.
     Uses PROVIDER_NIF (required secret) + optional CONTACT_EMAIL/CONTACT_PHONE
@@ -113,7 +129,7 @@ def signed_pdf_bytes(row, signature_bytes, language):
         return contract_pdf.render_signed_contract_bytes(
             contract_type=row["contract_type"],
             client_name=row["client_name"],
-            provider_nif=st.secrets["PROVIDER_NIF"],
+            provider_nif=_provider_nif(row),
             client_company=row.get("client_company"),
             client_address=row.get("client_address"),
             quotation_reference=row.get("quotation_reference"),
@@ -182,7 +198,7 @@ def fill_contract_markdown(contract_type, row, language, t):
         if es_template.exists():
             template = es_template
     text = template.read_text(encoding="utf-8")
-    text = text.replace("{{provider_nif}}", st.secrets["PROVIDER_NIF"])
+    text = text.replace("{{provider_nif}}", _provider_nif(row))
     text = text.replace("{{client_name}}", row["client_name"])
     text = text.replace("{{client_company_line}}", row["client_company"] or "_")
     text = text.replace("{{client_address}}", row["client_address"] or "_")
