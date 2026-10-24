@@ -1,17 +1,17 @@
 # Retreat Storytelling & Videography Services Agreement
 
-**Sydney Kotar** — Barcelona, Spain
+**{{provider_name}}** — Barcelona, Spain
 
 For multi-day retreats and wellness, embodiment, spiritual, creative, educational, and transformational experiences.
 
-This **Retreat Storytelling & Videography Services Agreement** governs the professional photography, videography, and retreat storytelling services provided by **Sydney Kotar** ("Photographer/Videographer") to the Client identified below.
+This **Retreat Storytelling & Videography Services Agreement** governs the professional photography, videography, and retreat storytelling services provided by **{{provider_name}}** ("Photographer/Videographer") to the Client identified below.
 
 The accepted Proposal forms an integral part of this Agreement and sets out the Project dates, location, schedule, Deliverables, usage rights, fees, and any project-specific terms.
 
 ## Parties
 
 **Photographer/Videographer**
-Sydney Kotar
+{{provider_name}}
 Barcelona, Spain
 NIF: {{provider_nif}}
 
@@ -384,7 +384,7 @@ Reasonable portfolio use may include:
 
 Where the Project involves sensitive wellness, therapeutic, spiritual, personal, or private material, the Client should communicate any confidentiality restrictions before filming begins.
 
-Where reasonable, the Client agrees to credit **Sydney Kotar / Vivendo Yoga** when sharing the Final Files publicly.
+Where reasonable, the Client agrees to credit **{{provider_name}} / Vivendo Yoga** when sharing the Final Files publicly.
 
 ## 14. Payment Terms & Late Payment — Spain
 
@@ -491,7 +491,7 @@ If any provision of this Agreement is found to be invalid or unenforceable, the 
 By signing below, both parties confirm that they have read, understood, and accepted this Agreement.
 
 **Photographer/Videographer**
-Name: Sydney Ann Kotar
+Name: {{provider_name}}
 Signature:
 [[PROVIDER_SIGNATURE_IMAGE]]
 Date: {{provider_signature_date}}

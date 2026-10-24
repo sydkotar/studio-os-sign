@@ -1,17 +1,17 @@
 # Contrato de Servicios de Fotografía y Videografía para Eventos
 
-**Sydney Kotar** — Barcelona, España
+**{{provider_name}}** — Barcelona, España
 
 Para eventos de un solo día corporativos, gastronómicos, de marca, de hostelería y privados.
 
-Este **Contrato de Servicios de Fotografía y Videografía para Eventos** regula los servicios profesionales de fotografía y videografía prestados por **Sydney Kotar** («la Fotógrafa/Videógrafa») al Cliente identificado a continuación.
+Este **Contrato de Servicios de Fotografía y Videografía para Eventos** regula los servicios profesionales de fotografía y videografía prestados por **{{provider_name}}** («la Fotógrafa/Videógrafa») al Cliente identificado a continuación.
 
 La Propuesta aceptada forma parte integrante de este Contrato y detalla la fecha del Evento, la ubicación, el calendario, los Entregables, los derechos de uso, los honorarios y cualquier condición específica del proyecto.
 
 ## Partes
 
 **Fotógrafa/Videógrafa**
-Sydney Kotar
+{{provider_name}}
 Barcelona, España
 NIF: {{provider_nif}}
 
@@ -369,7 +369,7 @@ El uso razonable en portafolio puede incluir:
 
 Cuando el Evento incluya lanzamientos confidenciales, materiales corporativos, invitados privados, asistentes de alto perfil, productos no lanzados o información sensible de marca, el Cliente debe comunicar cualquier restricción de confidencialidad antes de que comience la grabación.
 
-Cuando sea razonable, el Cliente se compromete a acreditar a **Sydney Kotar / Vivendo Yoga** al compartir públicamente los Archivos Finales.
+Cuando sea razonable, el Cliente se compromete a acreditar a **{{provider_name}} / Vivendo Yoga** al compartir públicamente los Archivos Finales.
 
 ## 14. Condiciones de Pago y Demora — España
 
@@ -467,7 +467,7 @@ Si alguna disposición de este Contrato se declara inválida o inaplicable, las 
 Al firmar a continuación, ambas partes confirman que han leído, comprendido y aceptado este Contrato.
 
 **Fotógrafa/Videógrafa**
-Nombre: Sydney Ann Kotar
+Nombre: {{provider_name}}
 Firma:
 [[PROVIDER_SIGNATURE_IMAGE]]
 Fecha: {{provider_signature_date}}

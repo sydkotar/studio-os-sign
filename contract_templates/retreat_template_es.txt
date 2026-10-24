@@ -1,17 +1,17 @@
 # Contrato de Servicios de Narrativa Audiovisual y Videografía para Retiros
 
-**Sydney Kotar** — Barcelona, España
+**{{provider_name}}** — Barcelona, España
 
 Para retiros de varios días y experiencias de bienestar, corporalidad, espiritualidad, creatividad, educación y transformación.
 
-Este **Contrato de Servicios de Narrativa Audiovisual y Videografía para Retiros** regula los servicios profesionales de fotografía, videografía y narrativa audiovisual de retiros prestados por **Sydney Kotar** («la Fotógrafa/Videógrafa») al Cliente identificado a continuación.
+Este **Contrato de Servicios de Narrativa Audiovisual y Videografía para Retiros** regula los servicios profesionales de fotografía, videografía y narrativa audiovisual de retiros prestados por **{{provider_name}}** («la Fotógrafa/Videógrafa») al Cliente identificado a continuación.
 
 La Propuesta aceptada forma parte integrante de este Contrato y detalla las fechas del Proyecto, la ubicación, el calendario, los Entregables, los derechos de uso, los honorarios y cualquier condición específica del proyecto.
 
 ## Partes
 
 **Fotógrafa/Videógrafa**
-Sydney Kotar
+{{provider_name}}
 Barcelona, España
 NIF: {{provider_nif}}
 
@@ -378,7 +378,7 @@ El uso razonable en portafolio puede incluir:
 
 Cuando el Proyecto incluya material sensible de bienestar, terapéutico, espiritual, personal o privado, el Cliente debe comunicar cualquier restricción de confidencialidad antes de que comience la grabación.
 
-Cuando sea razonable, el Cliente se compromete a acreditar a **Sydney Kotar / Vivendo Yoga** al compartir públicamente los Archivos Finales.
+Cuando sea razonable, el Cliente se compromete a acreditar a **{{provider_name}} / Vivendo Yoga** al compartir públicamente los Archivos Finales.
 
 ## 14. Condiciones de Pago y Demora — España
 
@@ -485,7 +485,7 @@ Si alguna disposición de este Contrato se declara inválida o inaplicable, las 
 Al firmar a continuación, ambas partes confirman que han leído, comprendido y aceptado este Contrato.
 
 **Fotógrafa/Videógrafa**
-Nombre: Sydney Ann Kotar
+Nombre: {{provider_name}}
 Firma:
 [[PROVIDER_SIGNATURE_IMAGE]]
 Fecha: {{provider_signature_date}}

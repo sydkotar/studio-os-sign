@@ -140,7 +140,7 @@ def _parse_template(text, signature_image_bytes=None, provider_signature_bytes=N
 
 
 def render_signed_contract_bytes(
-    contract_type, client_name, provider_nif,
+    contract_type, client_name, provider_nif, provider_name="",
     client_company=None, client_address=None, quotation_reference=None,
     event_location=None, signed_by_name=None, signed_date=None,
     signature_image_bytes=None, language="en",
@@ -155,6 +155,7 @@ def render_signed_contract_bytes(
     is_es = (language or "en").lower().startswith("es")
     filled = template_text
     filled = filled.replace("{{provider_nif}}", provider_nif or "")
+    filled = filled.replace("{{provider_name}}", provider_name or "")
     filled = filled.replace("{{client_name}}", client_name)
     filled = filled.replace("{{client_company_line}}", client_company or "_")
     filled = filled.replace("{{client_address}}", client_address or "_")

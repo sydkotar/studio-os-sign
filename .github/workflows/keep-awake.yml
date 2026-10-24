@@ -1,9 +1,9 @@
 name: Keep signing app awake
 
 # Pings the public signing app on a schedule so Streamlit Community Cloud's
-# free tier never puts it to sleep -- a client (or Sydney) opening a signing
+# free tier never puts it to sleep -- a client (or the owner) opening a signing
 # link always lands on the live contract, not the "app is waking up" screen.
-# Runs on GitHub's servers (free for public repos), independent of Sydney's Mac.
+# Runs on GitHub's servers (free for public repos), independent of the owner's Mac.
 
 on:
   schedule:

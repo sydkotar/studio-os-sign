@@ -17,7 +17,8 @@ data, no business logic, no pricing rules.
    SUPABASE_URL = "https://oyrdxyrwdbqhmkpjjlks.supabase.co"
    SUPABASE_ANON_KEY = "<the anon/publishable key -- never the secret key>"
    PROVIDER_NIF = "<the provider NIF>"
+   PROVIDER_NAME = "<the provider full name>"
    ```
-   (`PROVIDER_NIF` lives here, not in the code, because this repo is public.)
+   (`PROVIDER_NIF` and `PROVIDER_NAME` live here, not in the code, because this repo is public.)
 3. Once deployed, copy the app's URL into `SIGNING_APP_URL` in the main
    Studio OS app's `Client Database/esign_config.py`.

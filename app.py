@@ -4,11 +4,11 @@ Studio OS -- client-facing e-signature page.
 Given a token (URL query param, e.g. ?token=abc123) plus a one-time code the
 client was sent separately, shows one filled contract and captures a
 signature (drawn + typed name). Writes the result back to the same Supabase
-table that the main Studio OS app (running locally on Sydney's Mac) reads
+table that the main Studio OS app (running locally on the owner's Mac) reads
 from -- see that app's Studio Dashboard/esignature.py for the other half of
 this flow, and the create-table SQL there for the exact schema.
 
-This is a small, separate, public app on purpose: it never touches Sydney's
+This is a small, separate, public app on purpose: it never touches the owner's
 real client database, pricing rules, or any other business file. Its only
 job is: token + code in, one contract shown, one signature captured.
 
@@ -20,9 +20,11 @@ the `_es` sibling template; anything else falls back to English.
 Secrets required (Streamlit Community Cloud -> App settings -> Secrets):
     SUPABASE_URL = "..."
     SUPABASE_ANON_KEY = "..."   -- the anon/publishable key, never the secret/service_role one
-    PROVIDER_NIF = "..."       -- Sydney's NIF, kept as a secret (not hardcoded) since this
-                                  repo is public -- a personal tax ID has no business being
-                                  visible in source code anyone can read on GitHub.
+    PROVIDER_NIF = "..."       -- the provider's NIF, kept as a secret (not hardcoded) since
+                                  this repo is public -- a personal tax ID has no business
+                                  being visible in source anyone can read on GitHub.
+    PROVIDER_NAME = "..."      -- the provider's full name, kept as a secret for the same
+                                  reason; fills {{provider_name}} in the contract at render.
 """
 
 import base64
@@ -67,7 +69,7 @@ STRINGS = {
         "quote_ref": "Quotation reference: {ref}",
         "download": "Download your signed contract (PDF)",
         "download_ready": "Your signed copy is ready to download below.",
-        "download_error": "Signed, but the PDF couldn't be generated here — Sydney will send you a copy.",
+        "download_error": "Signed, but the PDF couldn't be generated here — we'll send you a copy.",
     },
     "es": {
         "missing_token": "A este enlace le falta el token de firma.",
@@ -91,7 +93,7 @@ STRINGS = {
         "quote_ref": "Referencia de presupuesto: {ref}",
         "download": "Descarga tu contrato firmado (PDF)",
         "download_ready": "Tu copia firmada está lista para descargar abajo.",
-        "download_error": "Firmado, pero no se pudo generar el PDF aquí — Sydney te enviará una copia.",
+        "download_error": "Firmado, pero no se pudo generar el PDF aquí — te enviaremos una copia.",
     },
 }
 
@@ -102,12 +104,13 @@ def lang_of(row):
 
 
 # Demo-mode contracts (created by the sandbox app, STUDIO_OS_SANDBOX=1) carry a
-# token prefixed 'demo_'. For those the signing page shows a FICTIONAL NIE, never
-# Sydney's real NIF — so a demo she runs for someone never exposes her real tax
-# id. Everything else (her name, her real pre-embedded signature) stays the same.
-# Real contracts (any other token) use the real PROVIDER_NIF secret, untouched.
+# token prefixed 'demo_'. For those the signing page shows a FICTIONAL NIE + name,
+# never the provider's real identity — so a demo run for someone never exposes a
+# real tax id or name. Everything else (the real pre-embedded signature) stays the
+# same. Real contracts (any other token) use the real PROVIDER_NIF/PROVIDER_NAME secrets.
 DEMO_TOKEN_PREFIX = "demo_"
-DEMO_PROVIDER_NIF = "X1234567L"   # fictional, valid-format NIE — matches the app's sandbox identity
+DEMO_PROVIDER_NIF = "X1234567L"      # fictional, valid-format NIE — matches the app's sandbox identity
+DEMO_PROVIDER_NAME = "Estudio Demo"  # fictional provider name for demo-mode contracts
 
 
 def _provider_nif(row):
@@ -117,11 +120,21 @@ def _provider_nif(row):
     return st.secrets["PROVIDER_NIF"]
 
 
+def _provider_name(row):
+    """Fictional name for demo-mode contracts; the real secret PROVIDER_NAME otherwise.
+    Falls back to '' (blank) rather than erroring if the secret is unset, so the page
+    never breaks -- but PROVIDER_NAME should be set on deploy, like PROVIDER_NIF, or the
+    provider name renders blank in the contract."""
+    if str(row.get("token") or "").startswith(DEMO_TOKEN_PREFIX):
+        return DEMO_PROVIDER_NAME
+    return st.secrets.get("PROVIDER_NAME", "")
+
+
 def signed_pdf_bytes(row, signature_bytes, language):
     """Render the signed contract to PDF bytes so the client can download it.
     Uses PROVIDER_NIF (required secret) + optional CONTACT_EMAIL/CONTACT_PHONE
     secrets for the footer. Returns bytes, or None if anything is missing/fails
-    (the caller then tells the client Sydney will send a copy)."""
+    (the caller then tells the client the provider will send a copy)."""
     try:
         signed_date = None
         if row.get("signed_at"):
@@ -130,6 +143,7 @@ def signed_pdf_bytes(row, signature_bytes, language):
             contract_type=row["contract_type"],
             client_name=row["client_name"],
             provider_nif=_provider_nif(row),
+            provider_name=_provider_name(row),
             client_company=row.get("client_company"),
             client_address=row.get("client_address"),
             quotation_reference=row.get("quotation_reference"),
@@ -148,7 +162,7 @@ def signed_pdf_bytes(row, signature_bytes, language):
 
 
 def _provider_sig_bytes():
-    """Sydney's pre-embedded signature for the counter-signed copy. Kept out of
+    """The provider's pre-embedded signature for the counter-signed copy. Kept out of
     this public repo. Source order: a PROVIDER_SIGNATURE_B64 secret if set, else
     a Supabase config row (token '__PROVIDER_SIGNATURE__') read with the anon key
     -- so it works with no extra Streamlit secret. Returns bytes or None (the
@@ -199,6 +213,7 @@ def fill_contract_markdown(contract_type, row, language, t):
             template = es_template
     text = template.read_text(encoding="utf-8")
     text = text.replace("{{provider_nif}}", _provider_nif(row))
+    text = text.replace("{{provider_name}}", _provider_name(row))
     text = text.replace("{{client_name}}", row["client_name"])
     text = text.replace("{{client_company_line}}", row["client_company"] or "_")
     text = text.replace("{{client_address}}", row["client_address"] or "_")
@@ -211,7 +226,7 @@ def fill_contract_markdown(contract_type, row, language, t):
     text = text.replace("{{client_signature_line}}", "_")
     text = text.replace("{{client_signature_date}}", "_")
     text = text.replace("[[SIGNATURE_IMAGE]]", "")
-    # Provider (Sydney) is pre-signed; on the on-page reading view show the date
+    # Provider is pre-signed; on the on-page reading view show the date
     # and blank the image placeholder (her actual signature renders in the
     # downloaded PDF via contract_pdf), same as the client [[SIGNATURE_IMAGE]].
     text = text.replace("{{provider_signature_date}}", datetime.now(timezone.utc).strftime("%d/%m/%Y"))
